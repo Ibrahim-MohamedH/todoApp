@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Syne:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- fontAwesome -->
+    <link rel="stylesheet" href="./assets/vendors/css/all.min.css" />
+    <!-- main CSS -->
+    <link rel="stylesheet" href="./assets/css/main.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">DONE<span class="dot">.</span></div>
+      <div class="header-right">
+        <span class="task-counter" id="taskCounter">0 tasks</span>
+        <button class="theme-toggle" id="themeToggle">
+          <span class="icon-sun"><i class="fa-regular fa-sun"></i></span>
+          <span class="icon-moon"><i class="fa-regular fa-moon"></i></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>What needs<br /><em>doing today?</em></h1>
+      </section>
+
+      <section class="input-section">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Add a new task…"
+            maxlength="120"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="char-count" id="charCount">120</div>
+          <button class="add-btn" id="addBtn" aria-label="Add task">
+            <span>+</span>
+          </button>
+        </div>
+        <div class="validation-msg" id="validationMsg" role="alert"></div>
+      </section>
+
+      <section class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Done</button>
+        <div class="filter-line"></div>
+      </section>
+
+      <section class="task-list-section">
+        <ul class="task-list" id="taskList"></ul>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">◎</div>
+          <p>Nothing here yet.<br />Add your first task above.</p>
+        </div>
+      </section>
+
+      <footer class="app-footer" id="appFooter" style="display: none">
+        <span id="remainingCount">0 left</span>
+        <button class="clear-btn" id="clearCompleted">Clear completed</button>
+      </footer>
+    </main>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="Edit task">
+        <h2 class="modal-title">Edit Task</h2>
+        <input
+          type="text"
+          id="editInput"
+          maxlength="120"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div class="validation-msg" id="editValidationMsg" role="alert"></div>
+        <div class="modal-actions">
+          <button class="modal-cancel" id="modalCancel" onclick="closeEditModal()">Cancel</button>
+          <button class="modal-save" id="modalSave" onclick="saveEditedTask()">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./assets/js/main.js"></script>
+  </body>
+</html>
